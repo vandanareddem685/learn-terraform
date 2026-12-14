@@ -1,13 +1,13 @@
-# resource "aws_instance" "web" {
-#     instance_type = "t3.micro"
-#     ami = "ami-0055977a6e828a4f4"
-#     vpc_security_group_ids = [aws_security_group.web.id]
+resource "aws_instance" "web" {
+    instance_type = "t3.micro"
+    ami = "ami-0055977a6e828a4f4"
+    vpc_security_group_ids = [aws_security_group.web.id]
 
-#     tags = {
-#         Name = "roboshop-web"
-#     }
+    tags = {
+        Name = "roboshop-web"
+    }
 
-# }
+}
 
 
 resource "aws_security_group" "web" {
