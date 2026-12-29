@@ -1,0 +1,33 @@
+resource "aws_instance" "locals_demo" {
+    instance_type = local.instance_type
+    ami           = data.aws_ami.joindevops.id
+    vpc_security_group_ids = [aws_security_group.locals_demo.id]
+
+    tags = local.ec2_tags
+}
+
+resource "aws_security_group" "locals_demo" {
+  name        = "roboshop-data-locals-demo-1"
+  description = "Allow TLS inbound traffic and all outbound traffic"
+
+  ingress {
+    from_port        = var.from_port
+    to_port          = 0
+    protocol         = "-1"
+    cidr_blocks      = var.cidr
+  }
+
+  egress {
+    from_port        = var.from_port
+    to_port          = 0
+    protocol         = "-1"
+    cidr_blocks      = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "roboshop-locals-demo"
+  }
+  lifecycle {
+    create_before_destroy = true
+  }
+}
